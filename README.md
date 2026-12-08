@@ -11,7 +11,7 @@
 [![Open issues](https://img.shields.io/github/issues/nyxaraindia/stikora-ai)](https://github.com/nyxaraindia/stikora-ai/issues)
 [![Built by NYXARA INDIA](https://img.shields.io/badge/Built%20by-NYXARA%20INDIA-purple)](https://nyxaraindia.github.io/NYXARA-INDIA/)
 
-[Overview](#overview) · [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Documentation](#documentation) · [Contributing](#contributing)
+[Overview](#overview) · [Proof of Output](#proof-of-output) · [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -31,6 +31,28 @@ Designed for creators, educators, storytellers, animators, developers, and teams
 
 > [!IMPORTANT]
 > STIKORA AI is an instruction and production-planning skill, not a standalone video renderer. It does not bundle AI models, API keys, generation credits, or media-editing software. Final animation, voice, sound, and assembly require compatible external tools.
+
+---
+
+## Proof of Output
+
+The following visual examples demonstrate the creative direction, branding, characters, scenes, and complete production workflow represented by STIKORA AI.
+
+### From Idea to Animation
+
+> A complete AI-assisted stickman video production journey—from concept development to the final animated output.
+
+<p align="center">
+  <img src="Assets/Stikora%20AI_%20From%20Idea%20to%20Animation.png" alt="STIKORA AI - From Idea to Animation" width="100%">
+</p>
+
+### Animate Your Vision
+
+> A professional visual showcase of character design, world-building, animation planning, and creative storytelling with STIKORA AI.
+
+<p align="center">
+  <img src="Assets/STIKORA%20AI_%20Animate%20Your%20Vision.png" alt="STIKORA AI - Animate Your Vision" width="100%">
+</p>
 
 ---
 
@@ -139,6 +161,9 @@ and production checklist.
 
 ```text
 .
+├── Assets/
+│   ├── Stikora AI_ From Idea to Animation.png
+│   └── STIKORA AI_ Animate Your Vision.png
 ├── SKILL.md                              # Core agent instructions
 ├── CHANGELOG.md                          # Release history
 ├── CONTRIBUTING.md                       # Contribution guidelines
