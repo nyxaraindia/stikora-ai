@@ -1,0 +1,4 @@
+interface:
+  display_name: "STIKORA AI"
+  short_description: "Direct cinematic stickman video production"
+  default_prompt: "Use STIKORA AI to plan and produce a cinematic stickman video. Start by asking what should happen in the video, then guide me conversationally through the production."
