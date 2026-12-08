@@ -2,130 +2,218 @@
 
 # STIKORA AI
 
-### Your idea, directed into a stickman story.
+### Universal AI-agent skill for professional stickman video production
 
-**A portable AI-agent skill for planning cinematic stickman videos—from the first story idea to a production-ready storyboard.**
+**Turn an idea into scripts, consistent characters, cinematic storyboards, voice plans, and a production-ready workflow for stickman videos up to 10 minutes.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/nyxaraindia/stikora-ai?style=social)](https://github.com/nyxaraindia/stikora-ai/stargazers)
+[![Open issues](https://img.shields.io/github/issues/nyxaraindia/stikora-ai)](https://github.com/nyxaraindia/stikora-ai/issues)
+[![Built by NYXARA INDIA](https://img.shields.io/badge/Built%20by-NYXARA%20INDIA-purple)](https://nyxaraindia.github.io/NYXARA-INDIA/)
 
-[Get started](#-get-started) · [See what it does](#-what-you-can-create) · [Contribute](#-contributing)
+[Overview](#overview) · [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
 ---
 
-## What is STIKORA AI?
+## Overview
 
-STIKORA AI is a reusable **Agent Skill** that helps compatible AI agents direct the creative planning and production workflow for stickman videos. Give it a premise and it can help develop story options, define characters, plan scenes, and prepare prompts and production documents for the tools available in your agent environment.
+**STIKORA AI** is a portable, model-agnostic **AI Agent Skill** for planning and directing the complete stickman video workflow.
 
-It is designed for creators, educators, storytellers, and developers who want a clearer path from **idea → script → storyboard → production plan**.
+It helps compatible AI agents move from a raw concept to organized, production-ready documents:
 
-> **What it is not:** STIKORA AI is not a standalone video generator. It does not include AI models, model weights, API keys, generation credits, or an MP4 renderer. Media generation and editing depend on the tools and providers available to your host agent.
+```text
+Idea → Script → Character Bible → Visual Direction → Storyboard → Audio Plan → Production Checklist
+```
 
-## What you can create
+Designed for creators, educators, storytellers, animators, developers, and teams, STIKORA AI can structure short-form and long-form projects while making the skills and tools available in the host agent explicit.
 
-- **Story concepts and scripts** — explore at least two distinct directions when you need a story.
-- **Character bibles** — document character identity, proportions, colors, wardrobe, props, and continuity rules.
-- **Visual direction** — plan locations, backgrounds, lighting, palettes, framing, and camera language.
-- **Storyboards and shot lists** — break a script into actionable scenes with movement, dialogue, sound, and prompts.
-- **Voice and sound plans** — prepare speaker profiles, dialogue, ambience, and sound-effect cue sheets.
-- **Production and editing documents** — organize generation, synchronization, subtitles, assembly, and quality checks.
-- **Long-form planning** — structure projects targeting up to 10 minutes; actual output duration and generation limits depend on connected tools.
+> [!IMPORTANT]
+> STIKORA AI is an instruction and production-planning skill, not a standalone video renderer. It does not bundle AI models, API keys, generation credits, or media-editing software. Final animation, voice, sound, and assembly require compatible external tools.
 
-STIKORA AI is designed to be tool-aware: it should be honest about what the host environment can do and provide useful production documents when a required tool is unavailable.
+---
 
-## How the workflow works
+## Features
 
-1. **Brief** — describe the story, audience, tone, language, platform, and target duration.
-2. **Develop** — compare story concepts or work from your existing script.
-3. **Define** — build character and visual references to guide continuity.
-4. **Storyboard** — organize scenes and shots, including action, camera, dialogue, and sound.
-5. **Produce** — use the image, video, audio, and editing tools available in your agent environment.
-6. **Review** — check continuity, pacing, audio, subtitles, and the final assembly.
+- **Script development** — Explore multiple story directions or refine an existing screenplay.
+- **Character continuity** — Create character bibles covering identity, proportions, wardrobe, props, expressions, and design rules.
+- **Visual design** — Define locations, backgrounds, lighting, color palettes, composition, and camera language.
+- **Storyboard creation** — Convert scripts into scene and shot lists with timing, action, dialogue, and camera notes.
+- **Voice and sound planning** — Prepare speaker profiles, dialogue delivery notes, ambience, and sound-effect cues.
+- **Production planning** — Organize image, animation, audio, subtitle, export, and assembly workflows.
+- **Quality control** — Verify pacing, continuity, readability, synchronization, captions, and final presentation.
+- **Provider awareness** — Adapt recommendations to the tools available in the host environment.
+- **Long-form support** — Plan projects of up to 10 minutes, while respecting provider and editing-tool limits.
 
-The skill can help plan the workflow, but it does not guarantee consistent generated characters, lip-sync, media quality, or a finished render.
+---
 
-## Get started
+## How It Works
 
-### 1. Get the skill
+| Stage | Purpose | Typical output |
+| --- | --- | --- |
+| **1. Brief** | Capture the premise, audience, tone, language, format, and duration | Creative brief |
+| **2. Develop** | Explore concepts or structure an existing story | Script directions and screenplay |
+| **3. Define** | Establish repeatable character and visual references | Character bibles and style guide |
+| **4. Storyboard** | Break the story into actionable scenes and shots | Shot list, prompts, and timing |
+| **5. Produce** | Generate media with tools available in the agent environment | Images, animation, voice, and sound |
+| **6. Review** | Check continuity, quality, pacing, captions, and assembly | Production-ready final video |
 
-Clone this repository:
+STIKORA AI does not guarantee character consistency, lip synchronization, media quality, or a finished render. External tool capabilities and provider limits determine the final result.
+
+---
+
+## Installation
+
+### Prerequisites
+
+- A compatible AI coding or agent environment
+- The ability to load local skills or project instructions
+- Optional: image, video, audio, and editing providers for actual media production
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/nyxaraindia/stikora-ai.git
+cd stikora-ai
 ```
 
-Or download the repository as a ZIP from GitHub and extract it.
+Alternatively, download the repository as a ZIP archive from GitHub and extract it locally.
 
-### 2. Install it in a compatible agent
+### 2. Install the skill
 
-Copy the `stikora-ai` folder into the skills directory supported by your agent, then reload or restart the agent if required. Common locations include:
+Copy the repository folder to a skills location supported by your agent, then restart or reload the agent if required.
 
-| Agent environment | Example skills location |
+| Agent environment | Example location |
 | --- | --- |
 | Codex | `%USERPROFILE%\.agents\skills\stikora-ai` |
 | Claude Code | `%USERPROFILE%\.claude\skills\stikora-ai` |
-| Gemini CLI | `%USERPROFILE%\.gemini\skills\stikora-ai` or project `.agents\skills\stikora-ai` |
+| Gemini CLI | `%USERPROFILE%\.gemini\skills\stikora-ai` or `.agents\skills\stikora-ai` |
 | Cursor | Project `.agents\skills\stikora-ai` or the location configured by the app |
 | GitHub Copilot | Project `.github\skills\stikora-ai` |
 
-Skill discovery and directory conventions can change between products and versions. Check your agent's current documentation to confirm the supported location and whether skills need to be enabled. Not every chatbot or mobile AI app can load Agent Skills directly.
+> [!NOTE]
+> Skill discovery, enablement, and directory conventions vary by agent and version. Consult the agent's current documentation to confirm the supported location.
 
-### 3. Try a prompt
+---
 
-Once the skill is available, try asking your agent:
+## Usage
 
-- “Use STIKORA AI to develop two concepts for a 60-second funny stickman short about a student who oversleeps.”
-- “Create a character bible and storyboard for a short stickman mystery set in a library.”
-- “Turn my script into a shot list with camera direction, dialogue, and sound cues.”
-- “Plan a 5-minute educational stickman video and estimate the runtime.”
+Once STIKORA AI is available to your agent, make a request in natural language.
 
-## What's included
+### Script ideas
+
+```text
+Use STIKORA AI to develop two distinct concepts for a 60-second comedy
+about a student who oversleeps. Include one concise script direction for each.
+```
+
+### Character and visual continuity
+
+```text
+Create a character bible and visual style guide for a stickman mystery
+set in an old library. Include proportions, wardrobe, expressions, lighting,
+and continuity rules.
+```
+
+### Storyboard and shot planning
+
+```text
+Turn this script into a detailed storyboard with scene numbers, shot timing,
+camera movement, action, dialogue, and sound cues:
+
+[Paste your script here]
+```
+
+### Long-form production
+
+```text
+Plan a 5-minute educational stickman video about renewable energy.
+Create the script structure, estimated runtime, shot plan, voice direction,
+and production checklist.
+```
+
+---
+
+## Project Structure
 
 ```text
 .
-├── SKILL.md                              # Main agent instructions
+├── SKILL.md                              # Core agent instructions
+├── CHANGELOG.md                          # Release history
+├── CONTRIBUTING.md                       # Contribution guidelines
+├── CODE_OF_CONDUCT.md                    # Community standards
+├── SECURITY.md                           # Security policy
 ├── agents/
-│   └── openai.yaml                       # Optional interface metadata
+│   └── openai.yaml                       # Optional agent interface metadata
 ├── integrations/
-│   └── provider-capability-matrix.md     # Map the workflow to available tools
+│   └── provider-capability-matrix.md     # Provider and capability mapping
 ├── references/
 │   ├── production-workflow.md            # End-to-end production guidance
-│   └── prompt-engineering.md              # Prompt construction guidance
+│   └── prompt-engineering.md             # Prompt construction guidance
 └── templates/
     ├── production-checklist.md            # Production and quality-control checklist
-    └── storyboard-template.md              # Shot-planning template
+    └── storyboard-template.md             # Scene and shot planning template
 ```
 
-## Requirements and limitations
+---
 
-- A compatible AI agent that can load or use the skill instructions.
-- For actual media generation or editing, separate compatible tools or providers may be needed.
-- Provider access, pricing, usage limits, supported formats, and results are controlled by those providers.
-- STIKORA AI does not bundle proprietary AI models, credentials, or generation credits.
-- Planning for videos up to 10 minutes is supported; it is not a promise that a provider can generate or render a video of that length in one operation.
+## Documentation
 
-Never put API keys, passwords, or other private credentials in prompts or project files. Review each provider's terms and privacy practices before sending it project material.
+- [`SKILL.md`](SKILL.md) — main agent skill instructions
+- [`references/production-workflow.md`](references/production-workflow.md) — end-to-end workflow guidance
+- [`references/prompt-engineering.md`](references/prompt-engineering.md) — prompt and brief construction
+- [`integrations/provider-capability-matrix.md`](integrations/provider-capability-matrix.md) — host tool and provider capability mapping
+- [`templates/storyboard-template.md`](templates/storyboard-template.md) — reusable storyboard format
+- [`templates/production-checklist.md`](templates/production-checklist.md) — final production checklist
+- [`CHANGELOG.md`](CHANGELOG.md) — notable changes and releases
+
+---
+
+## Compatibility and Limitations
+
+- Requires a compatible agent environment capable of loading instructions or skills.
+- Actual media generation requires separate tools or providers.
+- Provider pricing, API access, usage limits, supported formats, and results vary.
+- Project plans may target up to 10 minutes; provider support for generating or rendering the full duration in one operation is not guaranteed.
+- Never place API keys, passwords, or private credentials inside prompts or project files.
+- Review provider terms and privacy practices before sending scripts, characters, or proprietary material to external services.
+
+---
 
 ## Contributing
 
-Contributions and thoughtful feedback are welcome. You can help by improving the instructions, templates, documentation, or compatibility guidance.
+Contributions are welcome. Help improve the instructions, templates, documentation, provider guidance, and creative workflows.
 
-1. Open an issue describing a bug or proposed change.
-2. For larger changes, discuss the approach before beginning work.
-3. Submit a pull request with a clear summary and examples where useful.
+1. Read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+2. Open an issue to report a bug or propose a change.
+3. Discuss substantial changes before implementation when appropriate.
+4. Submit a pull request with a clear summary, rationale, and testing or example prompts.
 
-Please keep documentation accurate: distinguish between what the skill can plan and what depends on external tools.
+Please distinguish between capabilities supported by STIKORA AI itself and behavior that depends on external agents or providers.
+
+Before submitting, also review the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Security
+
+Do not include secrets in prompts, generated assets, or committed project files.
+
+To report a vulnerability or disclose a security concern, see [`SECURITY.md`](SECURITY.md).
+
+---
 
 ## License
 
 STIKORA AI is released under the [MIT License](LICENSE).
 
+---
+
 ## About
 
-Built by **NYXARA INDIA** to make creative video planning more approachable and organized.
+Built by **NYXARA INDIA** to make professional stickman video planning more accessible, structured, and repeatable.
 
-**STIKORA AI — imagine the story, plan the scenes, and bring your tools to the production.**
+**STIKORA AI — imagine the story, plan the scenes, and bring your tools to production.**
 
-If this project is useful, consider [starring the repository](https://github.com/nyxaraindia/stikora-ai) and sharing it with another creator.
+If this project is useful, consider [starring the repository](https://github.com/nyxaraindia/stikora-ai) or sharing it with a creator or team.
