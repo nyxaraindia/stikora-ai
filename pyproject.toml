@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stikora-ai"
+version = "3.0.0"
+description = "Procedural stickman video studio: story to MP4 with characters, wardrobe, voices, lip-sync, sound and music"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["pillow>=10.1", "numpy>=1.23", "imageio-ffmpeg>=0.4.9"]
+
+[project.optional-dependencies]
+voices = ["edge-tts>=6.1"]
+
+[project.scripts]
+stikora = "stikora.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stikora*"]

@@ -1,4 +1,5 @@
+# Optional metadata for OpenAI Codex-style skill UIs. Other agents (opencode, Claude Code, Gemini CLI, Cursor...) ignore this file.
 interface:
   display_name: "STIKORA AI"
-  short_description: "Direct cinematic stickman video production"
-  default_prompt: "Use STIKORA AI to plan and produce a cinematic stickman video. Start by asking what should happen in the video, then guide me conversationally through the production."
+  short_description: "Story idea to stickman video with voices, lip-sync, sound and MP4 export"
+  default_prompt: "Use $stikora-ai to turn my idea into a stickman video."

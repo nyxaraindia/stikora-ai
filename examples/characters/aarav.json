@@ -1,0 +1,3 @@
+{"name": "Aarav", "body": {"build": "male"}, "hair": {"style": "short", "color": "#1b1b24"},
+ "outfit": {"top": {"type": "kurta", "color": "#e8c34a", "trim": "#8a4b12"}, "bottom": {"type": "pants", "color": "#f4efe6"}, "shoes": {"type": "sandals", "color": "#5a3a22"}},
+ "voice": {"gender": "male", "pitch": -5}}

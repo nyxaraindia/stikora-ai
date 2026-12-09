@@ -1,0 +1,4 @@
+{"name": "Meera", "body": {"build": "female"}, "hair": {"style": "long", "color": "#1b1b24"}, "face": {"lashes": true},
+ "outfit": {"dress": {"type": "saree", "color": "#2a7f62", "trim": "#d4a72c"}, "extras": ["earrings"], "shoes": "sandals"},
+ "wardrobe": {"festival": {"dress": {"type": "kasavu_saree"}}},
+ "voice": {"gender": "female"}}

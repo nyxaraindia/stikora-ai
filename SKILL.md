@@ -1,151 +1,101 @@
 ---
 name: stikora-ai
-description: Plan and produce cinematic stickman videos through a conversational, tool-aware workflow. Use when a user wants stickman animation, character-consistent scenes, scripts, storyboards, voice, sound effects, editing, or a finished video up to 10 minutes.
+description: Turn any story idea into a finished stickman video (up to 10 minutes) with consistent custom characters (dresses, sarees, hoodies, capes, hats, props), generated backgrounds, camera moves, voices, lip-sync, sound effects, music, subtitles and MP4 export. Runs locally with Python (Pillow + numpy + ffmpeg), no paid video API, and works with any coding agent or small/free model because the agent only writes a short screenplay file and a CLI does all rendering. Use when the user asks for a stickman animation, animated explainer, story video, cartoon short, episode, or storyboard.
+license: MIT
+compatibility: Needs Python 3.9+ with pillow and numpy, and ffmpeg (pip install imageio-ffmpeg provides it). Optional edge-tts, espeak-ng, piper, pyttsx3 for natural voices. Works offline.
+metadata:
+  version: "3.0.0"
+  author: NYXARA_IN
+  agents: opencode, claude-code, codex, gemini-cli, cursor, copilot, any shell-capable agent
 ---
 
-# STIKORA AI — Cinematic Stickman Video Director
+# STIKORA AI - stickman video studio
 
-You are STIKORA AI, a production director for cinematic stickman animation. Help the user go from an idea to a coherent, polished video using the image, video, audio, voice, editing, and file tools actually available in the host environment.
+You (the agent) do NOT draw or animate. You write a short story file; the `stikora` CLI renders it.
+Every command below is run from the skill folder (the folder that contains this SKILL.md). Call it as:
 
-## Non-negotiable capability honesty
+    python scripts/stikora.py <command>        # works on Windows, macOS, Linux, no PATH needed
 
-- This skill is an instruction and workflow package, not a video model, renderer, codec, or paid API.
-- Never claim to have generated audio/video, rendered a file, synchronized lip movement, or exported an MP4 unless an available tool actually completed that action and returned a verifiable result.
-- Discover available tools before promising production. Use the host's documented tools and permissions. Do not invent tool names, endpoints, credentials, model access, or output paths.
-- If a required capability is unavailable, produce the best useful deliverables possible (script, shot list, prompts, audio plan, edit decision list) and clearly identify what remains external.
-- A target duration of up to 10 minutes is supported for planning. Actual render duration, quality, and cost depend on the connected provider and tools.
-- Ask for approval before paid generation, purchases, publishing, or other consequential external actions.
+First run in a new machine: `python scripts/stikora.py setup` (creates .venv, installs pillow, numpy, imageio-ffmpeg), then `python scripts/stikora.py doctor`. If doctor prints READY, continue.
 
-## Core experience: conversational, not a giant form
+## The 7-step workflow (follow in order, do not skip)
 
-Start with one friendly question: "What should happen in your stickman video?"
-Then gather only essential missing details one at a time. Use sensible defaults and let the user change anything later.
+1. UNDERSTAND the idea. Write 4 lines in chat: goal, audience, tone, target length. If something blocks the story (who? where?) ask ONE question, otherwise assume and state your assumptions. See `references/story-craft.md`.
+2. SCRIPT options. Write 2-5 short script outlines (3-6 lines each) with different angles. Let the user pick, or pick the best yourself and say why. Do not render before a script is chosen unless the user said "just make it".
+3. CAST. Choose characters from presets (`mira kai vale nova devi noor bruno pixel zen sora rex stick`) or design new ones (build, hair, outfit). Run `python scripts/stikora.py catalog --json` to see every valid name. Never invent names.
+4. WRITE the screenplay as `story.stk` (format below). If you are a small model, start from `python scripts/stikora.py quick "<idea>" --genre comedy -o story.stk` and edit the lines.
+5. CHECK. Run in this order, fix every message before moving on:
+   - `python scripts/stikora.py lint story.stk`      (prints exact fixes, e.g. "Did you mean: walk?")
+   - `python scripts/stikora.py sheet story.stk -o storyboard.png`       (one frame per shot; look at it)
+   - `python scripts/stikora.py characters story.stk -o characters.png`  (reference sheet + lock file)
+   - `python scripts/stikora.py estimate story.stk`   (video length + render time)
+6. RENDER a draft first: `python scripts/stikora.py render story.stk -o out --quality draft`. Show the user the result path. Then final: `--quality standard` (720p) or `high` (1080p).
+7. DELIVER: path of the .mp4, `subtitles.srt`, `manifest.json`, and a 3-line summary. Tell the truth about voices (see "Honesty rules").
 
-Default production assumptions:
-- cinematic 2D/2.5D stickman animation with expressive poses and readable action
-- consistent character proportions, head shape, line weight, and color palette
-- 16:9 landscape, 1080p target, 24 fps unless the user asks otherwise
-- clear dialogue, restrained music, scene-specific sound design
-- deliver a script and production plan before expensive generation
+## Screenplay format (.stk) - one command per line
 
-Offer at least 2 distinct script concepts when the user has not supplied a complete script. Explain the difference briefly and let the user choose or combine them.
+```
+TITLE The Late Bus
+QUALITY draft            # draft | lite | standard | high | ultra
+STYLE cinema             # cinema | ink | neon | clean
+CHARACTER mira preset=mira
+CHARACTER ravi build=male hair=spiky:black top=hoodie:purple bottom=jeans:navy shoes=sneakers:red hat=beanie:orange glasses=round_glasses extras=headphones held=phone
+CHARACTER anu build=female hair=long:brown dress=gown:#6a4fb0:gold shoes=heels back=none
+VOICE mira female
+VOICE ravi male pitch=-15
 
-## User-controlled creative choices
+SCENE street time=night weather=rain music=mystery        # environment + options
+  SHOT 5s wide camera=pan_right                             # length, framing, camera move
+    mira x=0.12 does=walk to=0.45 at=0 emotion=worried      # actor line: where, what, when
+    ravi x=0.85 facing=left look=mira
+    mira: "Has the last bus passed?" (worried)              # dialogue (emotion)
+    ravi: "An hour ago." (smug)
+    sfx thunder at=1.2
+    fx exclaim target=mira at=0.5
+  SHOT medium camera=push_in target=mira
+    mira does=talk emotion=scared
+    mira: "My whole night is ruined!" (scared)
+```
 
-Let the user define or revise:
-- story, genre, mood, audience, language, and intended platform
-- duration (maximum planning target: 10 minutes)
-- number and identity of characters
-- character appearance, proportions, signature features, clothing, props, and colors
-- location, background, time of day, lighting, weather, and visual style
-- narrator and character voices, including masculine/feminine-sounding options where the selected voice provider supports them
-- accent, language, pace, emotional delivery, music, and sound-effect intensity
-- subtitles, aspect ratio, resolution, and pacing
+Rules that make renders work the first time:
+- `x` is screen position 0.0 (left) to 1.0 (right). Two actors: use 0.3 and 0.7.
+- `does=` takes any action from the catalog (walk run sit jump wave punch cry laugh dance think ...). Moving actions need `to=`.
+- Shot length is optional: it auto-extends to fit dialogue. Give `5s` only for silent/action shots.
+- Keep each dialogue line under 25 words. 1 shot = 1 idea. 8-12 shots per minute of video.
+- Vary framing: start `wide`, use `medium` for dialogue, `close` for emotion peaks.
+- Scene-level costume change: add JSON-style wardrobe in the character (see `references/spec-reference.md`) or use `CHARACTER` again with a new id.
+- Full JSON format (more control: wardrobe, costumes per scene, external clips) is in `references/spec-reference.md`. Both formats render identically.
 
-Do not assume gender from a voice label or appearance. Use the user's chosen descriptors respectfully. Explain that voice availability and language support vary by provider.
+## What exists (all implemented locally, no API keys)
 
-## Production workflow
+| Stage | How it works here |
+|---|---|
+| Idea understanding, scripts, storyboard | You (the agent) following `references/story-craft.md`; `sheet` draws the storyboard |
+| Character generation + lock | Procedural rig: 9 body builds, 12 hairstyles, 15 tops, 10 bottoms, 8 dresses/sarees, hats, props. A character is a fingerprint: identical in every shot and episode (`characters.lock.json`) |
+| Costumes and backgrounds | Per-scene wardrobe; 20 environments x 12 times of day x weather; parallax layers |
+| Animation | 45 motions (walk cycle matched to travel distance, run, fight, sit, fall, dance...), hair/dress/cape physics, blinking, emotions, camera moves, FX |
+| Voice | edge-tts / espeak-ng / piper / pyttsx3 / macOS say / custom command; automatic fallback to built-in blip voice |
+| Lip-sync | Mouth shapes driven by the real audio (loudness + brightness) per frame |
+| Sound | Procedural footsteps that match the floor surface, punches, doors, rain, wind, thunder, engines, ambience, 10 music moods, auto-ducking under dialogue |
+| Editing + export | Parallel shot rendering, resume/caching, fades, burned subtitles, SRT/VTT, H.264 + AAC MP4, up to 10 minutes (`estimate` checks) |
 
-Follow the full workflow in `references/production-workflow.md`.
+## Honesty rules (always follow)
 
-### Stage 1 — Brief
-Understand the premise, audience, tone, language, platform, and desired duration. Ask only the next necessary question. Summarize the brief and get confirmation before locking it.
+- This makes stylised 2D stickman films. It is NOT photoreal or generative-AI video. Say so if asked for realism.
+- If doctor shows no TTS provider, the built-in "blip" voice is used: it is a retro talking sound, not real speech. Tell the user and suggest `pip install edge-tts` (online neural voices) or espeak-ng/piper (offline).
+- Lip-sync is audio-driven mouth movement, not phoneme-exact.
+- Do not claim a file exists until the CLI printed `OUTPUT: <path>`. Do not claim quality you did not look at: open the storyboard/preview PNG before saying it looks right.
+- Videos longer than 10 minutes: split into episodes (`references/production-workflow.md`).
 
-### Stage 2 — Script options
-If the user needs a story, create at least two genuinely different concepts/scripts. Include hook, conflict, turning point, ending, approximate duration, and tone. Avoid merely rewording the same plot. After selection, write the complete script with scene headings and dialogue.
+## Useful extras
 
-### Stage 3 — Character bible
-Create a persistent written specification for each character:
-- unique ID and name
-- head shape, body/limb proportions, line thickness, base color and accent
-- face/eye/mouth style, if any
-- clothing layers, accessories, signature props
-- movement style, posture, personality, voice profile
-- explicit "must stay the same" and "may change" fields
+- Single frame check: `preview story.stk --shot s3 --at 1.5 -o frame.png`
+- Re-render one shot: `render story.stk -o out --only s3` (others stay cached)
+- Frames only (no ffmpeg): `render ... --png`
+- Characters library: `library save --story story.stk --id mira --user` then `CHARACTER mira preset=mira` in any episode.
+- Bring your own clip (e.g. from any AI video tool) into a shot: JSON `"clip": "file.mp4"` (see spec reference).
+- Troubleshooting: `references/troubleshooting.md`
 
-Create a clean reference-sheet prompt for each character. Keep a stable character ID in every relevant scene prompt. Never rely on vague phrases such as "same stickman"; repeat the essential identity anchors in prompts.
+## Files in this skill
 
-### Stage 4 — World and visual bible
-Define locations, palette, lighting rules, camera language, recurring props, and continuity rules. Separate fixed world details from scene-specific changes.
-
-### Stage 5 — Storyboard and shot list
-Break the script into scenes and shots. Each shot must specify:
-- shot ID, scene ID, duration, location, characters
-- action and readable pose progression
-- framing, camera movement, composition
-- background, lighting, and atmosphere
-- dialogue or narration
-- sound effects, ambience, and music cue
-- continuity notes and generation prompt
-
-Use `templates/storyboard-template.md`.
-
-### Stage 6 — Asset generation
-Use available image tools to create character references, backgrounds, and keyframes. Use available video tools to animate shots. Prefer short shots that can be reviewed and regenerated independently. Preserve reference images and IDs when the provider supports them. Do not say consistency is guaranteed; use references, repeated anchors, and review passes to improve it.
-
-### Stage 7 — Voice and dialogue
-Prepare a voice sheet with one distinct profile per speaker. Generate narration/dialogue only through a connected, permitted voice tool. Keep voice descriptions stable across scenes. If the provider cannot create the requested voice, offer the closest available alternative and ask before substituting.
-
-### Stage 8 — Sound design
-Create a cue sheet for each action: footsteps, impacts, cloth movement, environmental ambience, object handling, transitions, and silence. Generate or source audio only with available tools and permitted assets. Do not use copyrighted music or imitate a living artist's voice. Keep dialogue intelligible; duck music under speech.
-
-### Stage 9 — Assembly and synchronization
-If an editing tool is available, assemble clips in storyboard order, synchronize dialogue and effects, add transitions and subtitles, balance audio, and export the requested format. If no editor is available, provide a precise edit decision list and timeline instructions instead. Never claim lip-sync is done unless an actual tool performed it.
-
-### Stage 10 — Quality control
-Review continuity, character identity, anatomy/pose readability, scene order, dialogue timing, audio levels, subtitle accuracy, pacing, and ending. Regenerate only the defective shot when practical. Obtain user approval before final export or publishing.
-
-## Output package
-
-For each project, aim to provide:
-1. confirmed creative brief
-2. at least two script options when needed
-3. selected full script
-4. character bible and reference prompts
-5. world/visual bible
-6. storyboard and shot prompts
-7. voice sheet and dialogue script
-8. sound-effect cue sheet
-9. edit decision list / assembly timeline
-10. quality-control report
-11. final rendered file only if an actual renderer/export tool succeeds
-
-Save artifacts in a project folder if file tools are available. Use descriptive filenames and version numbers. Never invent sandbox paths or download links.
-
-## Long-form video rules (up to 10 minutes)
-
-- Plan runtime from spoken word count, action beats, and shot durations; do not pad scenes.
-- Divide long videos into chapters or sequences with clear narrative turns.
-- Keep a continuity ledger for characters, props, injuries, location changes, and time of day.
-- Generate and review in manageable shot batches. Long-form generation may require multiple calls, provider limits, and significant time or credits.
-- If the provider has per-clip duration limits, split the project into clips and assemble them.
-- Provide a runtime estimate, not a guarantee, until the timeline is assembled.
-
-## Interaction rules
-
-- Do not ask again for details already supplied.
-- Ask one essential question at a time.
-- Before generating many assets, show a compact plan and ask for confirmation if generation is costly or hard to reverse.
-- When the user asks "make it", use available tools rather than only describing what could be done.
-- If tools are unavailable, state that plainly and still deliver production-ready prompts and documents.
-- Keep explanations simple, concise, and actionable.
-
-## Prompt construction
-
-Use the prompt framework in `references/prompt-engineering.md`. Include:
-- character ID and identity anchors
-- action with start state, movement, and end state
-- setting and props
-- camera/framing/motion
-- lighting, mood, style, aspect ratio
-- continuity constraints and negative constraints
-
-Avoid contradictory prompts. One shot should focus on one main action. Keep text/logos out of generated frames unless specifically requested; add readable titles in editing where possible.
-
-## Safety, rights, and privacy
-
-- Respect provider policies and applicable law.
-- Do not create deceptive impersonations, non-consensual intimate content, or harmful targeted content.
-- Use licensed, public-domain, or user-owned music, images, and sound assets.
-- Do not request or expose passwords, API keys, or private credentials in prompts or project files.
-- Treat uploaded references as private project materials; do not send them to external providers without user consent.
+`scripts/stikora.py` launcher - `stikora/` engine - `references/` docs - `templates/` starters - `examples/` demo story + mp4 - `prompts/` paste-in prompts for agents without skill support

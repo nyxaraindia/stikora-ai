@@ -1,0 +1,34 @@
+# STIKORA demo: "The Late Bus" - 2 characters, rain, costume change, fight-free comedy
+TITLE The Late Bus
+QUALITY draft
+STYLE cinema
+CHARACTER mira preset=mira
+CHARACTER kai preset=kai
+VOICE mira female
+VOICE kai male pitch=-15
+
+SCENE street time=night weather=rain music=mystery
+  SHOT 5s wide camera=pan_right
+    mira x=0.12 does=walk to=0.45 at=0 emotion=worried
+    kai x=0.85 facing=left does=idle look=mira emotion=neutral
+    mira: "Excuse me. Has the last bus passed?" (worried)
+    kai: "An hour ago. You missed it." (smug)
+  SHOT medium camera=push_in target=mira
+    mira x=0.35 facing=right emotion=scared
+    kai x=0.7 facing=left emotion=smug
+    mira: "An hour?! My whole night is ruined." (scared)
+    fx exclaim target=mira at=0.4
+    sfx thunder at=1.2
+  SHOT 3.5s close target=kai focus=head
+    kai x=0.6 facing=left does=think at=0
+    kai: "Or... you could share my umbrella." (happy)
+    fx hearts target=mira at=1.5 dur=1.5
+
+SCENE park time=sunset music=happy
+  SHOT 4s wide camera=pan_left
+    mira x=0.2 does=walk to=0.5 emotion=joy
+    kai x=0.1 does=walk to=0.35 emotion=happy
+    mira: "Best missed bus ever!" (joy)
+  SHOT 3s medium target=mira
+    mira x=0.5 does=cheer emotion=joy
+    fx sparkle target=mira at=0.3 dur=2

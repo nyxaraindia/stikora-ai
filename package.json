@@ -1,0 +1,11 @@
+{
+  "name": "stikora-ai",
+  "version": "3.0.0",
+  "description": "Cross-agent skill + Python engine that turns story ideas into stickman videos (characters, wardrobe, voices, lip-sync, sound, music, MP4). Works with opencode, Claude Code, Codex, Gemini CLI, Cursor, Copilot and small free models.",
+  "bin": { "stikora-ai": "bin/stikora-ai.js" },
+  "files": ["SKILL.md", "AGENTS.md", "README.md", "LICENSE", "CHANGELOG.md", "requirements.txt", "pyproject.toml", "bin/", "scripts/", "stikora/", "references/", "templates/", "examples/", "prompts/", "agents/", "assets/", "tests/"],
+  "keywords": ["agent-skill", "skill", "opencode", "stickman", "animation", "video", "tts", "lip-sync", "ai-agents", "mcp-free"],
+  "engines": { "node": ">=16" },
+  "license": "MIT",
+  "author": "NYXARA_IN"
+}

@@ -1,43 +1,5 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
 .venv/
-venv/
-.pytest_cache/
-.mypy_cache/
-
-# Node.js
+out/
+__pycache__/
+*.pyc
 node_modules/
-npm-debug.log*
-.npm/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Generated media
-*.mp4
-*.mov
-*.wav
-*.mp3
-*.webm
-
-# Temporary files
-*.tmp
-*.log
-.cache/
-temp/
-tmp/
-
-# Operating systems
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Editors
-.vscode/
-.idea/

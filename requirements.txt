@@ -1,0 +1,4 @@
+pillow>=10.1
+numpy>=1.23
+imageio-ffmpeg>=0.4.9
+# optional natural voices (online): edge-tts>=6.1

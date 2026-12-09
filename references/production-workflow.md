@@ -1,56 +1,25 @@
-# Production workflow
+# Production workflow (stages, files, commands)
 
-## 1. Creative brief
-Capture: premise, audience, genre, mood, language, duration, platform, aspect ratio, visual style, and any must-include/must-avoid details. Confirm a short brief before production.
+| Stage | Command | Output |
+|---|---|---|
+| Setup | `setup`, `doctor` | `.venv`, READY |
+| Scaffold | `quick "idea" --genre X -o story.stk` or `new myfilm` | story.stk |
+| Validate | `lint story.stk` | LINT_OK + hints |
+| Storyboard | `sheet story.stk -o storyboard.png` | one frame per shot |
+| Cast lock | `characters story.stk -o characters.png` | characters.png + characters.lock.json |
+| Estimate | `estimate story.stk` | runtime + render minutes |
+| Draft | `render story.stk -o out --quality draft` | out/<Title>.mp4 |
+| Fix one shot | `render ... --only s7` | other shots cached |
+| Final | `render ... --quality standard` (or `high`) | MP4, subtitles.srt/.vtt, manifest.json |
 
-## 2. Script development
-When the user has only an idea, create two or three distinct directions:
-- A: straightforward / accessible
-- B: unexpected / emotional / comedic (choose what fits)
-- C: optional experimental direction
+Quality presets: draft 640x360@12 | lite 854x480@15 | standard 1280x720@24 | high 1920x1080@24 | ultra 1920x1080@30.
+Slow computer: use draft/lite, `--workers 2`, fewer actors per shot. Fast computer: `--workers 8`.
 
-For each, show title, logline, hook, conflict, turning point, ending, runtime estimate, and why it differs. Once chosen, create a complete script. Include narration, dialogue, pauses, and visual-only beats.
+## Episodes and videos longer than 10 minutes
+One `.stk` per episode (`ep01.stk`, `ep02.stk`). Share characters through the library (`library save`) or copy CHARACTER lines. Render each separately. Join with ffmpeg: `ffmpeg -f concat -safe 0 -i list.txt -c copy season.mp4`.
 
-Approximate narration planning: use the language's natural speaking rate and leave room for acting pauses. Treat word-count calculations as estimates; actual runtime depends on delivery and action.
+## Outputs folder
+`out/<Title>.mp4` final | `out/audio.wav` mix | `out/subtitles.srt|vtt` | `out/manifest.json` timeline + character fingerprints | `out/clips/` cached shots (delete to force re-render) | `out/cache/` cached voices.
 
-## 3. Character continuity bible
-Use a unique stable ID such as `CHAR_01`. Store:
-- silhouette and proportions
-- head/body/limb geometry
-- line weight and color
-- face design
-- clothing, accessories, props
-- gait, gesture vocabulary, emotional pose language
-- voice profile
-- continuity invariants
-- allowed changes (e.g. jacket removed only after a specified scene)
-
-Every prompt that contains the character repeats the strongest identity anchors. If image/video reference inputs are supported, attach the approved reference asset. Track approved assets and versions.
-
-## 4. World bible
-Define location IDs, spatial layout, time of day, weather, palette, lighting direction, recurring objects, and geography. Keep screen direction consistent where possible. Record changes explicitly.
-
-## 5. Storyboard
-Plan scene > shot > beat. Keep each shot centered on one readable action. Use duration estimates and ensure the sum of shot durations aligns with target runtime. Add transitions only when they improve clarity.
-
-## 6. Asset production
-Generate reference sheets first, then backgrounds/keyframes, then animation clips. Review assets before using them downstream. If a provider only supports text prompts, compensate with repeated anchors and simpler shot design. Never promise perfect character identity across generations.
-
-## 7. Audio
-Maintain separate dialogue, music, ambience, and effects tracks where possible. Give each speaker a stable voice profile. Add cue timing and intensity. Use original, licensed, or user-owned audio.
-
-## 8. Editing
-Assembly order follows the storyboard. Add dialogue first, then sync visual beats, then effects, ambience, music, titles, and subtitles. Mix speech clearly above background audio. Check fades, cuts, pacing, and total runtime.
-
-## 9. Review gates
-Gate A: approve script.
-Gate B: approve character/world references.
-Gate C: approve storyboard and voice direction.
-Gate D: review representative generated shots.
-Gate E: review rough cut.
-Gate F: approve final export.
-
-For costly generation, do not proceed beyond a gate without user approval.
-
-## 10. Delivery
-Deliver the actual file only after a successful export. Also provide a short manifest: filename, duration, aspect ratio, resolution, frame rate, audio tracks, subtitle status, and known limitations. If no renderer is connected, deliver the project documents and exact next steps rather than pretending a video exists.
+## Resume
+Re-running render reuses unchanged shots and voices automatically (content hash).

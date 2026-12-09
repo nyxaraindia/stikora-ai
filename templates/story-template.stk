@@ -1,0 +1,19 @@
+# STIKORA story template - copy, rename, edit
+TITLE My Story
+QUALITY draft
+STYLE cinema
+CHARACTER hero preset=mira
+CHARACTER friend preset=kai
+VOICE hero female
+VOICE friend male
+
+SCENE park time=day music=happy
+  SHOT 4s wide camera=pan_right
+    hero x=0.2 does=walk to=0.45 emotion=happy
+    friend x=0.8 facing=left look=hero
+    hero: "Today is the day." (happy)
+  SHOT medium camera=push_in target=friend
+    hero x=0.3 emotion=happy
+    friend x=0.7 facing=left emotion=surprised
+    friend: "For what?" (surprised)
+    hero: "For the best adventure ever." (joy)

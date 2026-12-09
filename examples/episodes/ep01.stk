@@ -1,0 +1,12 @@
+# Episode 1 of a series: characters come from the library (examples/characters + presets)
+TITLE Ep01 The Lantern Festival
+QUALITY draft
+CHARACTER aarav preset=aarav
+CHARACTER meera preset=meera
+WARDROBE meera fest dress=kasavu_saree
+SCENE village time=dusk music=romantic ambience=village,crowd
+  SHOT 4s wide camera=pan_right
+    aarav x=0.15 does=walk to=0.4
+    meera x=0.8 facing=left wear=fest does=idle
+    aarav: "You came." (happy)
+    meera: "I would not miss the lanterns." (shy)
